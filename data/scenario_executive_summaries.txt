@@ -1,0 +1,174 @@
+EXECUTIVE SUMMARY: Baseline operations
+Decision priority: balanced
+
+1. RECOMMENDED ACTION
+Advance C046 to workload-specific benchmarking with maximum batch size 16 and maximum
+intentional batching wait 200 ms. This is an analytical recommendation, not production
+deployment approval.
+
+2. EXPECTED OUTCOMES
+The Phase 1 simulation estimates supported capacity of 1.25 requests/second and p95 first-token
+delay of 8.393 seconds at that configuration's supported rate. Accounted memory is estimated at
+33.111 GB. These are not new performance estimates at the scenario's demand.
+
+3. REASONING
+It ranks first among 2 feasible options using the balanced rule: highest combined normalized
+score, with lower p95 TTFT and configuration ID used to break ties.
+
+Capacity margin above the demand-plus-headroom requirement: 0.350 requests/second. Latency
+margin below the limit: 606.543 ms. Memory margin below the usable budget: 30.889 GB.
+
+4. ALTERNATIVES CONSIDERED
+C050 satisfies all constraints but ranks below the selected option under the chosen rule.
+
+5. TRADEOFFS
+Compared with C050, the selected option's supported capacity is 0.25 requests/second higher,
+and its simulated p95 first-token delay is 1.538 seconds longer. The delay comparison uses each
+configuration's own supported-rate experiment.
+
+6. RISKS AND NEXT STEPS
+Results depend on a simplified simulation, a 500-request sample, a discrete capacity search,
+and an analytical memory estimate. Constraint margins are not confidence intervals. Benchmark
+at the intended demand, measure peak GPU memory, and test workload variation before deployment.
+The agent evaluates only the original Phase 1 frontier; an empty feasible set does not rule out
+other configurations.
+
+===============================================================================================
+
+EXECUTIVE SUMMARY: Demand growth
+Decision priority: throughput
+
+1. RECOMMENDED ACTION
+Advance C046 to workload-specific benchmarking with maximum batch size 16 and maximum
+intentional batching wait 200 ms. This is an analytical recommendation, not production
+deployment approval.
+
+2. EXPECTED OUTCOMES
+The Phase 1 simulation estimates supported capacity of 1.25 requests/second and p95 first-token
+delay of 8.393 seconds at that configuration's supported rate. Accounted memory is estimated at
+33.111 GB. These are not new performance estimates at the scenario's demand.
+
+3. REASONING
+It is the only evaluated frontier configuration that satisfies all three constraints.
+
+Capacity margin above the demand-plus-headroom requirement: 0.050 requests/second. Latency
+margin below the limit: 606.543 ms. Memory margin below the usable budget: 30.889 GB.
+
+4. ALTERNATIVES CONSIDERED
+C050 was excluded: Supported rate falls short by 0.200 requests/s.
+
+5. TRADEOFFS
+Compared with C050, the selected option's supported capacity is 0.25 requests/second higher,
+and its simulated p95 first-token delay is 1.538 seconds longer. The delay comparison uses each
+configuration's own supported-rate experiment.
+
+6. RISKS AND NEXT STEPS
+Results depend on a simplified simulation, a 500-request sample, a discrete capacity search,
+and an analytical memory estimate. Constraint margins are not confidence intervals. Benchmark
+at the intended demand, measure peak GPU memory, and test workload variation before deployment.
+The agent evaluates only the original Phase 1 frontier; an empty feasible set does not rule out
+other configurations.
+
+===============================================================================================
+
+EXECUTIVE SUMMARY: Tighter response requirement
+Decision priority: responsiveness
+
+1. RECOMMENDED ACTION
+Advance C050 to workload-specific benchmarking with maximum batch size 16 and maximum
+intentional batching wait 1000 ms. This is an analytical recommendation, not production
+deployment approval.
+
+2. EXPECTED OUTCOMES
+The Phase 1 simulation estimates supported capacity of 1.00 requests/second and p95 first-token
+delay of 6.856 seconds at that configuration's supported rate. Accounted memory is estimated at
+33.111 GB. These are not new performance estimates at the scenario's demand.
+
+3. REASONING
+It is the only evaluated frontier configuration that satisfies all three constraints.
+
+Capacity margin above the demand-plus-headroom requirement: 0.100 requests/second. Latency
+margin below the limit: 144.399 ms. Memory margin below the usable budget: 30.889 GB.
+
+4. ALTERNATIVES CONSIDERED
+C046 was excluded: p95 TTFT exceeds the limit by 1393.457 ms.
+
+5. TRADEOFFS
+Compared with C046, the selected option's supported capacity is 0.25 requests/second lower, and
+its simulated p95 first-token delay is 1.538 seconds shorter. The delay comparison uses each
+configuration's own supported-rate experiment.
+
+6. RISKS AND NEXT STEPS
+Results depend on a simplified simulation, a 500-request sample, a discrete capacity search,
+and an analytical memory estimate. Constraint margins are not confidence intervals. Benchmark
+at the intended demand, measure peak GPU memory, and test workload variation before deployment.
+The agent evaluates only the original Phase 1 frontier; an empty feasible set does not rule out
+other configurations.
+
+===============================================================================================
+
+EXECUTIVE SUMMARY: Reduced memory budget
+Decision priority: balanced
+
+1. RECOMMENDED ACTION
+Do not select either evaluated frontier configuration under the current requirements. No
+feasible option was identified, and no constraints were relaxed.
+
+2. EXPECTED OUTCOMES
+2 frontier configurations were evaluated; 0 satisfied every requirement. No deployment
+performance is promised because no option qualifies.
+
+3. REASONING
+The scenario requires at least 0.90 requests/second of supported capacity, p95 first-token
+delay no greater than 9.000 seconds, and accounted memory no greater than 32.00 GB.
+
+4. ALTERNATIVES CONSIDERED
+C046: Memory estimate exceeds the budget by 1.111 GB.
+
+C050: Memory estimate exceeds the budget by 1.111 GB.
+
+5. TRADEOFFS
+Changing strategic weights cannot resolve a hard constraint violation. Meeting the requirements
+may require evaluating additional configurations or changing the serving design. Any revision
+to the requirements should be an explicit business decision, followed by a new evaluation.
+
+6. RISKS AND NEXT STEPS
+Results depend on a simplified simulation, a 500-request sample, a discrete capacity search,
+and an analytical memory estimate. Constraint margins are not confidence intervals. Benchmark
+at the intended demand, measure peak GPU memory, and test workload variation before deployment.
+The agent evaluates only the original Phase 1 frontier; an empty feasible set does not rule out
+other configurations.
+
+===============================================================================================
+
+EXECUTIVE SUMMARY: Interactive latency stress test
+Decision priority: responsiveness
+
+1. RECOMMENDED ACTION
+Do not select either evaluated frontier configuration under the current requirements. No
+feasible option was identified, and no constraints were relaxed.
+
+2. EXPECTED OUTCOMES
+2 frontier configurations were evaluated; 0 satisfied every requirement. No deployment
+performance is promised because no option qualifies.
+
+3. REASONING
+The scenario requires at least 0.90 requests/second of supported capacity, p95 first-token
+delay no greater than 0.350 seconds, and accounted memory no greater than 64.00 GB.
+
+4. ALTERNATIVES CONSIDERED
+C046: p95 TTFT exceeds the limit by 8043.457 ms.
+
+C050: p95 TTFT exceeds the limit by 6505.601 ms.
+
+5. TRADEOFFS
+Changing strategic weights cannot resolve a hard constraint violation. Meeting the requirements
+may require evaluating additional configurations or changing the serving design. Any revision
+to the requirements should be an explicit business decision, followed by a new evaluation.
+
+6. RISKS AND NEXT STEPS
+Results depend on a simplified simulation, a 500-request sample, a discrete capacity search,
+and an analytical memory estimate. Constraint margins are not confidence intervals. Benchmark
+at the intended demand, measure peak GPU memory, and test workload variation before deployment.
+The agent evaluates only the original Phase 1 frontier; an empty feasible set does not rule out
+other configurations.

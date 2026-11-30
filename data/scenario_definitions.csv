@@ -1,0 +1,6 @@
+scenario_id,priority,scenario_name,demand_rps,capacity_headroom,max_p95_ttft_ms,usable_memory_gb,required_rate_rps
+S1,balanced,Baseline operations,0.75,0.2,9000.0,64.0,0.8999999999999999
+S2,throughput,Demand growth,1.0,0.2,9000.0,64.0,1.2
+S3,responsiveness,Tighter response requirement,0.75,0.2,7000.0,64.0,0.8999999999999999
+S4,balanced,Reduced memory budget,0.75,0.2,9000.0,32.0,0.8999999999999999
+S5,responsiveness,Interactive latency stress test,0.75,0.2,350.0,64.0,0.8999999999999999

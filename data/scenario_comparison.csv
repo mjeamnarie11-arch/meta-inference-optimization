@@ -1,0 +1,6 @@
+scenario_id,scenario_name,priority,feasible_options,excluded_options,status,selected_config,max_batch_size,max_wait_ms,estimated_supported_rate_rps,p95_ttft_ms
+S1,Baseline operations,balanced,2,0,recommended,C046,16.0,200.0,1.25,8393.456728097173
+S2,Demand growth,throughput,1,1,recommended,C046,16.0,200.0,1.25,8393.456728097173
+S3,Tighter response requirement,responsiveness,1,1,recommended,C050,16.0,1000.0,1.0,6855.601150545915
+S4,Reduced memory budget,balanced,0,2,no_feasible_option,,,,,
+S5,Interactive latency stress test,responsiveness,0,2,no_feasible_option,,,,,

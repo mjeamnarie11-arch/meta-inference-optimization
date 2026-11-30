@@ -1,0 +1,6 @@
+priority,status,feasible_options,selected_config,estimated_supported_rate_rps,p95_ttft_ms
+throughput,recommended,2,C046,1.25,8393.456728097173
+responsiveness,recommended,2,C050,1.0,6855.601150545915
+balanced,recommended,2,C046,1.25,8393.456728097173
+equity,recommended,2,C046,1.25,8393.456728097173
+weighted,recommended,2,C046,1.25,8393.456728097173
